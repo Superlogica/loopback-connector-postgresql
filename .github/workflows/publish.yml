@@ -16,12 +16,18 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "12"
+          node-version: "24"
           registry-url: "https://npm.pkg.github.com/"
           scope: "@superlogica"
 
       - name: Install dependencies
         run: npm install
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm run test:unit
 
       - name: Publish to GitHub Packages
         env:
