@@ -172,3 +172,16 @@ describe('public raw SQL extension rejection', function() {
     }, done);
   });
 });
+
+describe('PostgreSQL connector method arity', function() {
+  // loopback-datasource-juggler 2.x chooses the call signature from arity.
+  var SqlConnector = require('loopback-connector').SqlConnector;
+  ['all', 'count', 'update', 'destroyAll'].forEach(function(method) {
+    it('keeps SQLConnector arity for ' + method, function() {
+      assert.strictEqual(
+        createConnector()[method].length,
+        SqlConnector.prototype[method].length
+      );
+    });
+  });
+});
