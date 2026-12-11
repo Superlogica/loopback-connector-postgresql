@@ -1,8 +1,48 @@
- ![Publish Github Package](https://github.com/letsfullstack/loopback-connector-postgresql/workflows/Publish%20Github%20Package/badge.svg)
-
 # Loopback PostgreSQL Connector no projeto ArboBackend
 
-Faça o NPM install desse projeto e copie a pasta para node_modules/@letscomunica/loopback-connector-postgresql ( substitua a página caso exita )
+Fork do connector PostgreSQL do LoopBack usado pelo `arbobackend` (CRM).
+
+## Deploy
+
+O `arbobackend` instala este pacote **direto do GitHub** (`git+ssh`, como
+`@letscomunica/loopback-connector-postgresql`), fixado num commit pelo
+`package-lock.json` dele. Por isso:
+
+- merge no `master` daqui **não faz deploy**: a mudança só entra em produção quando
+  um PR no `arbobackend` atualiza o commit no `package-lock.json` e é deployado;
+- o workflow `Publish Package` (push no `master`: `npm install`, `npm run lint`,
+  `npm run test:unit` e `npm publish`) publica `@superlogica/loopback-connector-postgresql`
+  no GitHub Packages, mas o backend **não** consome esse pacote. O workflow **não**
+  incrementa a versão: sem subir o `version` no `package.json`, o publish falha com
+  `EPUBLISHCONFLICT`.
+
+### Passo a passo
+
+1. Na branch da mudança, rode lint e testes unitários. Eles não precisam de banco,
+   e o `postgresql.juggler-dispatch.test.js` chama o connector pelo juggler, como
+   o backend faz:
+
+   ```bash
+   npm install
+   npm run lint
+   npm run test:unit
+   ```
+
+2. Suba o `version` no `package.json`.
+3. PR para `master` → merge. Confira se o workflow `Publish Package` passou.
+4. No `arbobackend`, atualize o commit do pacote no `package-lock.json` e abra o PR
+   seguindo a seção **Deploy → Atualizar `loopback-base-model-mixin` ou
+   `loopback-connector-postgresql`** do README de lá. O deploy acontece no merge
+   desse PR.
+
+> Não troque métodos do connector (`all`, `count`, `update`, `destroyAll`...) por
+> wrappers sem parâmetros declarados. O juggler 2.x escolhe a assinatura pela
+> aridade da função. Em 09/12 isso derrubou os tasks do backend em loop após o deploy
+> (`AssertionError: options must be an object`), corrigido no #10.
+
+Para depurar localmente no backend, substitua
+`node_modules/@letscomunica/loopback-connector-postgresql` do `arbobackend` por este
+clone (cópia ou link simbólico).
 
 # Loopback PostgreSQL Connector
 
@@ -11,22 +51,6 @@ This loopback module is the PostgreSQL connector for the LoopBack framework. [Po
 For more information, see the [documentation](http://loopback.io/doc/en/lb3/PostgreSQL-connector.html).
 
 **NOTE**: The PostgreSQL connector requires PostgreSQL 8.x or 9.x.
-
-## Contributing
-
-:boom: In case you are making a commit for this package repository, **MAKE SURE TO READ AND UNDERSTAND THE FOLLOWING TOPICS**:
-
-1\. Every commit that runs on the [master branch](https://github.com/letsfullstack/loopback-connector-postgresql/tree/master) runs through the Publish Github Package Workflow on Github Actions. So **be sure to check if your code is well written and tested**, since it'll be published if the code passes the Continuous Integration (CI) unit tests.
-
-2\. If the commit passes through the Github Actions workflow, the module will be released as a package in the Github Packages Registry. This workflow has an [underlying command](https://github.com/phips28/gh-action-bump-version) that **increments/bumps the version from the latest release based on commit messages**, such as:
-
-- If the string "BREAKING CHANGE" or "major" is found anywhere in any of the commit messages or descriptions, the **major version** will be incremented (i.e. 1.X.X).
-
-- If a commit message begins with the string "feat" or includes "minor" then the **minor version** will be increased (i.e. X.1.X). This works for most common commit metadata for feature additions: "feat: new API" and "feature: new API".
-
-- All other changes will increment the **patch version** (i.e. X.X.1).
-
-3\. Furthermore, the workflow has also an underlying command that deploys automatically a new release when a success test/deployment takes places. These releases can be found [here](https://github.com/letsfullstack/loopback-connector-postgresql/releases).
 
 ## Installation
 
