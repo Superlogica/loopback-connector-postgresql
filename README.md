@@ -1,6 +1,16 @@
+ ![Publish Github Package](https://github.com/letsfullstack/loopback-connector-postgresql/workflows/Publish%20Github%20Package/badge.svg)
+
 # Loopback PostgreSQL Connector no projeto ArboBackend
 
-Fork do connector PostgreSQL do LoopBack usado pelo `arbobackend` (CRM).
+Faça o NPM install desse projeto e copie a pasta para node_modules/@letscomunica/loopback-connector-postgresql ( substitua a página caso exita )
+
+# Loopback PostgreSQL Connector
+
+This loopback module is the PostgreSQL connector for the LoopBack framework. [PostgreSQL](https://www.postgresql.org/), is a popular open-source object-relational database.
+
+For more information, see the [documentation](http://loopback.io/doc/en/lb3/PostgreSQL-connector.html).
+
+**NOTE**: The PostgreSQL connector requires PostgreSQL 8.x or 9.x.
 
 ## Deploy
 
@@ -31,26 +41,9 @@ O `arbobackend` instala este pacote **direto do GitHub** (`git+ssh`, como
 2. Suba o `version` no `package.json`.
 3. PR para `master` → merge. Confira se o workflow `Publish Package` passou.
 4. No `arbobackend`, atualize o commit do pacote no `package-lock.json` e abra o PR
-   seguindo a seção **Deploy → Atualizar `loopback-base-model-mixin` ou
+   seguindo a seção **Deploy de `loopback-base-model-mixin` e
    `loopback-connector-postgresql`** do README de lá. O deploy acontece no merge
    desse PR.
-
-> Não troque métodos do connector (`all`, `count`, `update`, `destroyAll`...) por
-> wrappers sem parâmetros declarados. O juggler 2.x escolhe a assinatura pela
-> aridade da função. Em 09/12 isso derrubou os tasks do backend em loop após o deploy
-> (`AssertionError: options must be an object`), corrigido no #10.
-
-Para depurar localmente no backend, substitua
-`node_modules/@letscomunica/loopback-connector-postgresql` do `arbobackend` por este
-clone (cópia ou link simbólico).
-
-# Loopback PostgreSQL Connector
-
-This loopback module is the PostgreSQL connector for the LoopBack framework. [PostgreSQL](https://www.postgresql.org/), is a popular open-source object-relational database.
-
-For more information, see the [documentation](http://loopback.io/doc/en/lb3/PostgreSQL-connector.html).
-
-**NOTE**: The PostgreSQL connector requires PostgreSQL 8.x or 9.x.
 
 ## Installation
 
