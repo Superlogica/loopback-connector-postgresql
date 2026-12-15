@@ -16,15 +16,9 @@ For more information, see the [documentation](http://loopback.io/doc/en/lb3/Post
 
 O `arbobackend` instala este pacote **direto do GitHub** (`git+ssh`, como
 `@letscomunica/loopback-connector-postgresql`), fixado num commit pelo
-`package-lock.json` dele. Por isso:
-
-- merge no `master` daqui **não faz deploy**: a mudança só entra em produção quando
-  um PR no `arbobackend` atualiza o commit no `package-lock.json` e é deployado;
-- o workflow `Publish Package` (push no `master`: `npm install`, `npm run lint`,
-  `npm run test:unit` e `npm publish`) publica `@superlogica/loopback-connector-postgresql`
-  no GitHub Packages, mas o backend **não** consome esse pacote. O workflow **não**
-  incrementa a versão: sem subir o `version` no `package.json`, o publish falha com
-  `EPUBLISHCONFLICT`.
+`package-lock.json` dele. Para a mudança ir para produção, um PR no `arbobackend`
+precisa atualizar esse commit; o deploy acontece quando esse PR chega ao
+`master` do backend.
 
 ### Passo a passo
 
@@ -38,12 +32,14 @@ O `arbobackend` instala este pacote **direto do GitHub** (`git+ssh`, como
    npm run test:unit
    ```
 
-2. Suba o `version` no `package.json`.
+2. Suba o `version` no `package.json`. O workflow `Publish Package` roda no merge
+   em `master` (`lint`, `test:unit` e `npm publish`), não incrementa a versão e
+   falha com `EPUBLISHCONFLICT` se ela já existir.
 3. PR para `master` → merge. Confira se o workflow `Publish Package` passou.
 4. No `arbobackend`, atualize o commit do pacote no `package-lock.json` e abra o PR
    seguindo a seção **Deploy de `loopback-base-model-mixin` e
-   `loopback-connector-postgresql`** do README de lá. O deploy acontece no merge
-   desse PR.
+   `loopback-connector-postgresql`** do README de lá. O deploy acontece quando esse
+   PR chega ao `master` do backend.
 
 ## Installation
 
