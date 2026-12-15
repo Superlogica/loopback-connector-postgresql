@@ -12,21 +12,34 @@ For more information, see the [documentation](http://loopback.io/doc/en/lb3/Post
 
 **NOTE**: The PostgreSQL connector requires PostgreSQL 8.x or 9.x.
 
-## Contributing
+## Deploy
 
-:boom: In case you are making a commit for this package repository, **MAKE SURE TO READ AND UNDERSTAND THE FOLLOWING TOPICS**:
+O `arbobackend` instala este pacote **direto do GitHub** (`git+ssh`, como
+`@letscomunica/loopback-connector-postgresql`), fixado num commit pelo
+`package-lock.json` dele. Para a mudança ir para produção, um PR no `arbobackend`
+precisa atualizar esse commit; o deploy acontece quando esse PR chega ao
+`master` do backend.
 
-1\. Every commit that runs on the [master branch](https://github.com/letsfullstack/loopback-connector-postgresql/tree/master) runs through the Publish Github Package Workflow on Github Actions. So **be sure to check if your code is well written and tested**, since it'll be published if the code passes the Continuous Integration (CI) unit tests.
+### Passo a passo
 
-2\. If the commit passes through the Github Actions workflow, the module will be released as a package in the Github Packages Registry. This workflow has an [underlying command](https://github.com/phips28/gh-action-bump-version) that **increments/bumps the version from the latest release based on commit messages**, such as:
+1. Na branch da mudança, rode lint e testes unitários. Eles não precisam de banco,
+   e o `postgresql.juggler-dispatch.test.js` chama o connector pelo juggler, como
+   o backend faz:
 
-- If the string "BREAKING CHANGE" or "major" is found anywhere in any of the commit messages or descriptions, the **major version** will be incremented (i.e. 1.X.X).
+   ```bash
+   npm install
+   npm run lint
+   npm run test:unit
+   ```
 
-- If a commit message begins with the string "feat" or includes "minor" then the **minor version** will be increased (i.e. X.1.X). This works for most common commit metadata for feature additions: "feat: new API" and "feature: new API".
-
-- All other changes will increment the **patch version** (i.e. X.X.1).
-
-3\. Furthermore, the workflow has also an underlying command that deploys automatically a new release when a success test/deployment takes places. These releases can be found [here](https://github.com/letsfullstack/loopback-connector-postgresql/releases).
+2. Suba o `version` no `package.json`. O workflow `Publish Package` roda no merge
+   em `master` (`lint`, `test:unit` e `npm publish`), não incrementa a versão e
+   falha com `EPUBLISHCONFLICT` se ela já existir.
+3. PR para `master` → merge. Confira se o workflow `Publish Package` passou.
+4. No `arbobackend`, atualize o commit do pacote no `package-lock.json` e abra o PR
+   seguindo a seção **Deploy de `loopback-base-model-mixin` e
+   `loopback-connector-postgresql`** do README de lá. O deploy acontece quando esse
+   PR chega ao `master` do backend.
 
 ## Installation
 
