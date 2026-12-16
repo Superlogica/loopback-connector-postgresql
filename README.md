@@ -4,6 +4,28 @@
 
 Faça o NPM install desse projeto e copie a pasta para node_modules/@letscomunica/loopback-connector-postgresql ( substitua a página caso exita )
 
+## customWHERE e join parametrizados
+
+`where.customWHERE` (array) e `filter.join` aceitam `ParameterizedSQL`. Os params entram na posição certa, inclusive dentro de `and`/`or` aninhados (como o TenantScope monta para o gestor).
+
+```js
+const {ParameterizedSQL} = require('@superlogica/loopback-connector-postgresql');
+
+where.customWHERE.push(new ParameterizedSQL('AND unaccent(nome) ILIKE unaccent(?)', [`%${texto}%`]));
+filter.join = new ParameterizedSQL(' JOIN tag t ON t.lead_id = "Lead".id AND t.tipo = ?', [tipo]);
+```
+
+- String continua aceita (legado). Um `?` dentro dela é tratado como texto (busca ou operador jsonb), não como placeholder.
+- Objeto que não seja `ParameterizedSQL` (ex.: `{sql, params}` vindo de JSON) é recusado.
+- `join` em array é juntado com espaço. O `filter.join` não é mais alterado pelo conector.
+
+Configurações do datasource:
+
+| Configuração | Valores | Efeito |
+|---|---|---|
+| `customSqlMode` | `allow` (padrão), `warn`, `reject` | `warn` emite `customsql:legacy` no dataSource com `{model, source, count}` (sem o SQL) para cada uso de string; `reject` lança `LEGACY_CUSTOM_SQL`. |
+| `blockUpdateWithoutWhere` | `true`/`warn`, `reject` | UPDATE/DELETE cujo where não gera condição (vazio, só propriedades desconhecidas, `customWHERE: []`). `true`/`warn` emite `sql:unbounded-write` com `{model, operation}` e executa; `reject` devolve erro `UNBOUNDED_WRITE` sem executar. A checagem é feita no where montado, não no texto do SQL (motivo da remoção no PRB-1740). |
+
 # Loopback PostgreSQL Connector
 
 This loopback module is the PostgreSQL connector for the LoopBack framework. [PostgreSQL](https://www.postgresql.org/), is a popular open-source object-relational database.
