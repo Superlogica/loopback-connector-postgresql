@@ -1,6 +1,6 @@
 {
   "name": "@superlogica/loopback-connector-postgresql",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Loopback PostgreSQL Connector",
   "engines": {
     "node": ">=4"
@@ -18,7 +18,7 @@
     "test": "mocha -R spec --timeout 10000 --require test/init.js test/*.test.js",
     "lint": "eslint .",
     "posttest": "npm run lint",
-    "test:unit": "mocha -R spec --timeout 10000 --require test/init.js test/postgresql.public-sql.test.js test/postgresql.juggler-dispatch.test.js"
+    "test:unit": "mocha -R spec --timeout 10000 --require test/init.js test/postgresql.public-sql.test.js test/postgresql.juggler-dispatch.test.js test/postgresql.begin-failure.test.js"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
